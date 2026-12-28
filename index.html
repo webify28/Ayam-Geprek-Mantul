@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEPREK NAMPOL - Ayam Geprek No.1 di Jambi</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --merah:#d32f2f; --merah2:#b71c1c; --orange:#ff5722; --kuning:#ff9800;
+  --bg:#fff8f0; --card:#ffffff; --text:#222; --muted:#666;
+}
+body.dark{
+  --bg:#121212; --card:#1e1e1e; --text:#f1f1f1; --muted:#aaa;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;transition:.3s}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(211,47,47,.95);backdrop-filter:blur(10px);color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.logo{font-size:24px;font-weight:800;letter-spacing:.5px}
+.logo span{color:#ffeb3b}
+.nav-links{display:flex;gap:22px;align-items:center;font-weight:600}
+.nav-links a{position:relative;padding:5px 0}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:3px;background:#ffeb3b;transition:.3s;border-radius:10px}
+.nav-links a:hover::after{width:100%}
+.icon-btn{background:#fff;color:var(--merah);border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px;position:relative;font-weight:bold}
+.badge{position:absolute;top:-5px;right:-5px;background:#ffeb3b;color:#d32f2f;font-size:12px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hamburger{display:none;background:none;border:none;color:#fff;font-size:28px;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;padding:130px 5% 70px;background:linear-gradient(135deg,#b71c1c,#d32f2f 45%,#ff5722);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:'🌶️';position:absolute;font-size:90px;opacity:.15;animation:float 5s ease-in-out infinite}
+.hero::before{top:90px;left:3%}
+.hero::after{bottom:40px;right:45%;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-25px) rotate(8deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,235,59,.7)}70%{box-shadow:0 0 0 18px rgba(255,235,59,0)}100%{box-shadow:0 0 0 0 rgba(255,235,59,0)}}
+@keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.hero-text{animation:fadeUp .9s ease both;z-index:2}
+.tag{display:inline-block;background:rgba(255,255,255,.2);padding:8px 16px;border-radius:30px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:56px;line-height:1.05;font-weight:800}
+.hero h1 span{color:#ffeb3b}
+.hero p{font-size:18px;margin:20px 0 28px;opacity:.95;line-height:1.7}
+.btn{display:inline-block;border:none;cursor:pointer;padding:15px 30px;border-radius:40px;font-weight:700;font-size:16px;transition:.3s}
+.btn-kuning{background:#ffeb3b;color:#b71c1c;animation:pulse 2s infinite}
+.btn-outline{background:transparent;color:#fff;border:2px solid #fff;margin-left:10px}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.hero-img{position:relative;z-index:2;animation:fadeUp 1s .2s ease both}
+.hero-img img{width:100%;height:480px;object-fit:cover;border-radius:30px;border:6px solid rgba(255,255,255,.35);box-shadow:0 25px 50px rgba(0,0,0,.35)}
+.price-tag{position:absolute;bottom:25px;left:-15px;background:#fff;color:#d32f2f;padding:14px 20px;border-radius:18px;font-weight:800;box-shadow:0 10px 25px rgba(0,0,0,.25);animation:float 4s ease-in-out infinite}
+
+/* STATS */
+.stats{max-width:1100px;margin:-45px auto 0;position:relative;z-index:5;background:var(--card);border-radius:22px;box-shadow:0 15px 40px rgba(0,0,0,.12);display:grid;grid-template-columns:repeat(4,1fr);padding:28px;text-align:center}
+.stats h3{font-size:32px;color:var(--merah)}
+.stats p{color:var(--muted);font-weight:600}
+
+/* SECTION */
+.section{padding:80px 5%;max-width:1250px;margin:auto}
+.section-head{text-align:center;margin-bottom:42px}
+.section-head small{color:var(--orange);font-weight:800;letter-spacing:2px}
+.section-head h2{font-size:38px;color:var(--merah);margin:8px 0}
+.section-head p{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(40px);transition:.8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+/* KEUNGGULAN */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.feature{background:var(--card);padding:30px 24px;border-radius:22px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.07);transition:.3s;border-bottom:5px solid transparent}
+.feature:hover{transform:translateY(-10px);border-color:var(--kuning)}
+.feature .icon{font-size:48px;margin-bottom:14px}
+.feature h3{margin-bottom:8px}
+.feature p{color:var(--muted);line-height:1.6}
+
+/* PROMO */
+.promo{background:linear-gradient(135deg,#222,#444);color:#fff;border-radius:28px;padding:42px;text-align:center;position:relative;overflow:hidden}
+.promo h2{font-size:36px}
+.promo h2 span{color:#ffeb3b}
+.countdown{display:flex;justify-content:center;gap:14px;margin:26px 0;flex-wrap:wrap}
+.time-box{background:#d32f2f;min-width:82px;padding:16px;border-radius:16px}
+.time-box b{font-size:32px;display:block}
+.time-box span{font-size:13px;opacity:.9}
+
+/* MENU */
+.filter-wrap{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.filter-btn{border:2px solid var(--merah);background:transparent;color:var(--merah);padding:10px 22px;border-radius:30px;font-weight:700;cursor:pointer;transition:.3s}
+.filter-btn.active,.filter-btn:hover{background:var(--merah);color:#fff;transform:translateY(-2px)}
+.search-box{max-width:480px;margin:0 auto 30px;display:block;width:100%;padding:15px 20px;border-radius:30px;border:2px solid #ddd;background:var(--card);color:var(--text);font-size:15px;outline:none}
+.search-box:focus{border-color:var(--merah)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:24px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.09);transition:.35s;position:relative}
+.card:hover{transform:translateY(-10px) scale(1.015)}
+.card img{width:100%;height:195px;object-fit:cover;transition:.5s}
+.card:hover img{transform:scale(1.08)}
+.label{position:absolute;top:14px;left:14px;background:#ff9800;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;z-index:2}
+.card-body{padding:20px}
+.card-body h3{font-size:19px;margin-bottom:6px}
+.card-body p{color:var(--muted);font-size:14px;line-height:1.55;min-height:44px}
+.rating{color:#ff9800;font-weight:700;margin:10px 0}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+.old-price{text-decoration:line-through;color:var(--muted);font-size:13px}
+.price{color:var(--merah);font-size:21px;font-weight:800}
+select,input,textarea{width:100%;padding:12px;border:2px solid #e5e5e5;border-radius:12px;background:var(--card);color:var(--text);outline:none;margin-bottom:12px}
+select:focus,input:focus,textarea:focus{border-color:var(--merah)}
+.add-btn{width:100%;background:var(--merah);color:#fff;border:none;padding:13px;border-radius:13px;font-weight:800;cursor:pointer;transition:.3s}
+.add-btn:hover{background:var(--merah2)}
+
+/* GALERI */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gallery img{width:100%;height:230px;object-fit:cover;border-radius:18px;cursor:pointer;transition:.4s}
+.gallery img:hover{transform:scale(1.04) rotate(-1deg)}
+
+/* TESTIMONI */
+.testi-wrap{max-width:760px;margin:auto;background:var(--card);border-radius:26px;padding:42px 34px;text-align:center;box-shadow:0 12px 35px rgba(0,0,0,.09);position:relative;overflow:hidden}
+.testi-wrap::before{content:'“';position:absolute;top:-25px;left:20px;font-size:130px;color:#ffebee}
+.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;border:4px solid #ffcdd2;margin:auto}
+.stars{color:#ff9800;font-size:22px;margin:14px 0}
+#testiText{font-size:18px;line-height:1.75;font-style:italic}
+#testiName{margin-top:18px;color:var(--merah);font-size:19px}
+.dots{margin-top:22px}
+.dot{width:11px;height:11px;border-radius:50%;border:none;background:#ddd;margin:0 4px;cursor:pointer}
+.dot.active{background:var(--merah);transform:scale(1.3)}
+
+/* FAQ + FORM */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.faq-item{background:var(--card);border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.faq-q{width:100%;text-align:left;background:none;border:none;color:var(--text);padding:19px;font-weight:700;font-size:16px;cursor:pointer;display:flex;justify-content:space-between}
+.faq-a{max-height:0;overflow:hidden;transition:.4s;padding:0 19px;color:var(--muted);line-height:1.65}
+.faq-item.open .faq-a{max-height:180px;padding-bottom:19px}
+.form-box{background:var(--card);padding:30px;border-radius:24px;box-shadow:0 12px 35px rgba(0,0,0,.09)}
+.form-box h3{color:var(--merah);font-size:24px;margin-bottom:18px}
+
+/* FOOTER */
+footer{background:#1a1a1a;color:#ddd;padding:60px 5% 25px;margin-top:30px}
+.footer-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px}
+footer h3{color:#fff;margin-bottom:16px}
+footer p,footer a{display:block;line-height:1.9;color:#bbb}
+.copy{text-align:center;border-top:1px solid #333;margin-top:38px;padding-top:22px;color:#888}
+
+/* CART DRAWER */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1500}
+.overlay.show{display:block}
+.drawer{position:fixed;top:0;right:-430px;width:100%;max-width:410px;height:100%;background:var(--card);z-index:1600;transition:.4s;padding:24px;overflow-y:auto;box-shadow:-10px 0 35px rgba(0,0,0,.25)}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.drawer-head h3{color:var(--merah);font-size:24px}
+.close-btn{background:#ffebee;color:var(--merah);border:none;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.cart-item{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid #eee}
+.cart-item img{width:68px;height:68px;border-radius:13px;object-fit:cover}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qty button{width:28px;height:28px;border:none;border-radius:50%;background:var(--merah);color:#fff;font-weight:bold;cursor:pointer}
+.summary{margin:22px 0;line-height:2}
+.summary div{display:flex;justify-content:space-between}
+.grand{font-size:19px;font-weight:800;color:var(--merah);border-top:2px dashed #ddd;padding-top:10px}
+.wa-btn{width:100%;background:#25D366;color:#fff;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer}
+.clear-btn{width:100%;background:transparent;color:var(--merah);border:2px solid var(--merah);padding:12px;border-radius:14px;font-weight:700;cursor:pointer;margin-top:10px}
+
+/* FLOATING + TOAST + LIGHTBOX */
+.wa-float{position:fixed;right:22px;bottom:22px;width:62px;height:62px;background:#25D366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;z-index:1200;box-shadow:0 10px 25px rgba(0,0,0,.3);animation:float 3s ease-in-out infinite}
+.to-top{position:fixed;right:24px;bottom:98px;width:48px;height:48px;border:none;border-radius:50%;background:var(--merah);color:#fff;font-size:20px;cursor:pointer;z-index:1200;display:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:#222;color:#fff;padding:15px 24px;border-radius:35px;z-index:2000;font-weight:600;transition:.4s;box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:center;max-width:92%}
+.toast.show{transform:translate(-50%,0)}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:2100;align-items:center;justify-content:center;padding:20px}
+.lightbox.show{display:flex}
+.lightbox img{max-height:88vh;border-radius:18px}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:115px}
+  .hero h1{font-size:40px}
+  .hero-img img{height:340px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:20px;margin:20px}
+  .two-col{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;top:72px;left:0;width:100%;background:var(--merah);flex-direction:column;padding:22px}
+  .nav-links.show{display:flex}
+  .hamburger{display:block}
+  .btn-outline{margin:12px 0 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">🔥 GEPREK <span>NAMPOL</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#menu">Menu</a>
+    <a href="#promo">Promo</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#testimoni">Testimoni</a>
+    <a href="#reservasi">Reservasi</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="icon-btn" onclick="toggleDark()" title="Dark Mode">🌙</button>
+    <button class="icon-btn" onclick="openCart()">🛒<span class="badge" id="cartCount">0</span></button>
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <span class="tag">⭐ Rating 4.9 dari 2.500+ Pelanggan</span>
+    <h1>Ayam Geprek<br><span>Sambal Bawang</span><br>Pedasnya Nampol!</h1>
+    <p>Ayam crispy digeprek dadakan, sambal bawang fresh dibuat setiap ada pesanan. Pilih level 1 sampai 10, gratis es teh untuk paket tertentu.</p>
+    <a href="#menu" class="btn btn-kuning">🍗 Pesan Sekarang</a>
+    <a href="#promo" class="btn btn-outline">Lihat Promo</a>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=1000" alt="Ayam Geprek">
+    <div class="price-tag">Mulai Rp13.000<br><small>+ Nasi + Lalapan</small></div>
+  </div>
+</header>
+
+<div class="stats reveal">
+  <div><h3><span class="counter" data-target="25000">0</span>+</h3><p>Porsi Terjual</p></div>
+  <div><h3><span class="counter" data-target="49">0</span>/10</h3><p>Rating Rasa</p></div>
+  <div><h3><span class="counter" data-target="15">0</span> Menit</h3><p>Rata-rata Saji</p></div>
+  <div><h3><span class="counter" data-target="10">0</span> Level</h3><p>Pilihan Pedas</p></div>
+</div>
+
+<section class="section reveal">
+  <div class="section-head">
+    <small>KENAPA KAMI</small>
+    <h2>Bukan Geprek Biasa</h2>
+    <p>Yang bikin pelanggan balik lagi setiap minggu</p>
+  </div>
+  <div class="features">
+    <div class="feature"><div class="icon">🌶️</div><h3>Sambal Dadakan</h3><p>Cabai dan bawang diulek saat kamu pesan, bukan sambal stok kemarin.</p></div>
+    <div class="feature"><div class="icon">🍗</div><h3>Ayam Fresh</h3><p>Ayam segar dimarinasi bumbu rahasia minimal 6 jam setiap hari.</p></div>
+    <div class="feature"><div class="icon">⚡</div><h3>Cepat Saji</h3><p>Target kami 10-15 menit, cocok buat jam makan siang yang mepet.</p></div>
+    <div class="feature"><div class="icon">💰</div><h3>Harga Pelajar</h3><p>Mulai 13 ribu sudah kenyang. Ada harga khusus paket rombongan.</p></div>
+  </div>
+</section>
+
+<section class="section reveal" id="promo" style="padding-top:10px">
+  <div class="promo">
+    <p>🔥 PROMO HARI INI SAJA 🔥</p>
+    <h2>BELI 2 GRATIS 1 <span>ES TEH JUMBO</span></h2>
+    <p style="margin-top:10px;opacity:.9">Berlaku untuk semua paket ayam geprek. Promo berakhir dalam:</p>
+    <div class="countdown">
+      <div class="time-box"><b id="hours">00</b><span>Jam</span></div>
+      <div class="time-box"><b id="minutes">00</b><span>Menit</span></div>
+      <div class="time-box"><b id="seconds">00</b><span>Detik</span></div>
+    </div>
+    <button class="btn btn-kuning" onclick="copyPromo()">Salin Kode: NAMPOLHEMAT</button>
+  </div>
+</section>
+
+<section class="section reveal" id="menu" style="padding-top:20px">
+  <div class="section-head">
+    <small>MENU KAMI</small>
+    <h2>Pilih Geprek Favoritmu</h2>
+    <p>Klik tambah, atur level pedas, lalu checkout via WhatsApp</p>
+  </div>
+
+  <input class="search-box" id="searchInput" placeholder="🔍 Cari menu... contoh: mozzarella" oninput="renderMenu()">
+
+  <div class="filter-wrap">
+    <button class="filter-btn active" onclick="setFilter('semua',this)">Semua</button>
+    <button class="filter-btn" onclick="setFilter('paket',this)">Paket Nasi</button>
+    <button class="filter-btn" onclick="setFilter('ayam',this)">Ayam Saja</button>
+    <button class="filter-btn" onclick="setFilter('minuman',this)">Minuman</button>
+    <button class="filter-btn" onclick="setFilter('tambahan',this)">Tambahan</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+  <p id="emptyMenu" style="text-align:center;color:var(--muted);display:none;padding:30px">Menu tidak ditemukan 😢 Coba kata lain ya.</p>
+</section>
+
+<section class="section reveal" id="galeri">
+  <div class="section-head">
+    <small>GALERI</small>
+    <h2>Dari Dapur Kami</h2>
+    <p>Klik foto untuk memperbesar</p>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="section reveal" id="testimoni">
+  <div class="section-head">
+    <small>TESTIMONI</small>
+    <h2>Kata Mereka</h2>
+  </div>
+  <div class="testi-wrap">
+    <img class="avatar" id="testiAvatar" src="" alt="Pelanggan">
+    <div class="stars">★★★★★</div>
+    <p id="testiText"></p>
+    <h4 id="testiName"></h4>
+    <p id="testiRole" style="color:var(--muted)"></p>
+    <div class="dots" id="testiDots"></div>
+  </div>
+</section>
+
+<section class="section reveal" id="reservasi">
+  <div class="section-head">
+    <small>RESERVASI & CATERING</small>
+    <h2>Pesan untuk Rombongan</h2>
+    <p>Arisan, kantor, ulang tahun, atau acara kampus? Bisa banget.</p>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Apakah bisa pesan catering? <span>+</span></button><div class="faq-a">Bisa. Minimal 20 box, gratis antar dalam kota Jambi untuk pemesanan di atas 50 box. Pesan minimal H-1 ya.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Level pedas paling pedas apa? <span>+</span></button><div class="faq-a">Level 10 memakai sekitar 30 cabai rawit. Kami sarankan naik level bertahap kalau belum terbiasa.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Pembayaran bisa apa saja? <span>+</span></button><div class="faq-a">Tunai, QRIS, transfer bank, dan e-wallet. Untuk catering DP 50% dulu.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Buka jam berapa? <span>+</span></button><div class="faq-a">Setiap hari 10.00 sampai 22.00 WIB. Hari Jumat buka mulai 13.00 setelah Jumatan.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Bisa request tidak pedas? <span>+</span></button><div class="faq-a">Bisa banget, pilih Level 0. Sambalnya dipisah atau tanpa cabai sama sekali.</div></div>
+    </div>
+
+    <form class="form-box" onsubmit="submitReservasi(event)">
+      <h3>📋 Form Reservasi</h3>
+      <input id="resNama" placeholder="Nama kamu" required>
+      <input id="resWa" placeholder="Nomor WhatsApp aktif" required>
+      <input id="resTanggal" type="date" required>
+      <select id="resJumlah" required>
+        <option value="">Jumlah orang / box</option>
+        <option>10 - 20 orang</option>
+        <option>21 - 50 orang</option>
+        <option>51 - 100 orang</option>
+        <option>Di atas 100 orang</option>
+      </select>
+      <textarea id="resCatatan" rows="4" placeholder="Catatan: contoh mau paket mozzarella level 3 semua..."></textarea>
+      <button class="add-btn" type="submit">Kirim Reservasi via WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>🔥 GEPREK NAMPOL</h3>
+      <p>Ayam geprek sambal bawang dengan level pedas 0-10. Renyah, juicy, dan selalu dibuat dadakan.</p>
+    </div>
+    <div>
+      <h3>Menu Cepat</h3>
+      <a href="#menu">Menu</a><a href="#promo">Promo</a><a href="#galeri">Galeri</a><a href="#reservasi">Reservasi</a>
+    </div>
+    <div>
+      <h3>Kontak</h3>
+      <p>📍 Jl. Merdeka No. 88, Jambi</p>
+      <p>📱 0812-3456-7890</p>
+      <p>✉️ halo@gepreknampol.id</p>
+    </div>
+    <div>
+      <h3>Jam Buka</h3>
+      <p>Senin - Kamis: 10.00 - 22.00</p>
+      <p>Jumat: 13.00 - 22.00</p>
+      <p>Sabtu - Minggu: 10.00 - 23.00</p>
+    </div>
+  </div>
+  <div class="copy">© 2026 Geprek Nampol. Dibuat dengan ❤️ dan cabai rawit pilihan.</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>🛒 Keranjang</h3>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="summary">
+    <div><span>Subtotal</span><b id="subTotal">Rp0</b></div>
+    <div><span>Ongkir (estimasi)</span><b id="ongkir">Rp0</b></div>
+    <div class="grand"><span>Total Bayar</span><span id="grandTotal">Rp0</span></div>
+  </div>
+  <input id="buyerName" placeholder="Nama pemesan">
+  <textarea id="buyerNote" rows="3" placeholder="Catatan alamat / request tambahan..."></textarea>
+  <button class="wa-btn" onclick="checkoutWA()">💬 Checkout via WhatsApp</button>
+  <button class="clear-btn" onclick="clearCart()">Kosongkan Keranjang</button>
+</aside>
+
+<a class="wa-float" href="https://wa.me/6281234567890?text=Halo%20Geprek%20Nampol,%20saya%20mau%20tanya%20menu" target="_blank">💬</a>
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')"><img id="lightboxImg"></div>
+
+<script>
+// ====== GANTI DATA USAHA KAMU DI SINI ======
+const NOMOR_WA = "6281234567890";
+const ONGKIR = 8000;
+
+const menus = [
+  {id:1,kategori:"paket",nama:"Paket Geprek Original",desc:"Ayam geprek sambal bawang + nasi + lalapan + kerupuk.",harga:15000,coret:18000,label:"TERLARIS",rating:"4.9 (1.2rb)",img:"https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=700"},
+  {id:2,kategori:"paket",nama:"Paket Geprek Mozzarella",desc:"Lelehan mozzarella di atas ayam geprek, nasi dan lalapan.",harga:22000,coret:26000,label:"FAVORIT",rating:"5.0 (860)",img:"https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=700"},
+  {id:3,kategori:"paket",nama:"Paket Sambal Matah",desc:"Sambal matah segar khas Bali, wangi sereh dan jeruk limau.",harga:18000,coret:0,label:"",rating:"4.8 (540)",img:"https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=700"},
+  {id:4,kategori:"paket",nama:"Paket Geprek + Es Teh",desc:"Paket hemat paling pas buat makan siang bareng teman.",harga:17000,coret:20000,label:"HEMAT",rating:"4.9 (980)",img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"},
+  {id:5,kategori:"ayam",nama:"Ayam Geprek Saja",desc:"Tanpa nasi, cocok buat lauk tambahan di rumah.",harga:13000,coret:0,label:"",rating:"4.8 (430)",img:"https://images.unsplash.com/photo-1562967914-608f82629710?w=700"},
+  {id:6,kategori:"ayam",nama:"Ayam Geprek Telur Asin",desc:"Saus telur asin gurih creamy ketemu sambal bawang.",harga:20000,coret:24000,label:"BARU",rating:"4.9 (310)",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=700"},
+  {id:7,kategori:"minuman",nama:"Es Teh Jumbo",desc:"Teh melati segar gelas jumbo, penawar pedas terbaik.",harga:5000,coret:0,label:"",rating:"4.9 (2rb)",img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700"},
+  {id:8,kategori:"minuman",nama:"Es Jeruk Peras",desc:"Jeruk peras asli, manis asam segar tanpa pemanis buatan.",harga:8000,coret:0,label:"",rating:"4.8 (620)",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=700"},
+  {id:9,kategori:"tambahan",nama:"Nasi Putih",desc:"Nasi pulen porsi pas, tambah biar makin kenyang.",harga:5000,coret:0,label:"",rating:"4.9 (1.5rb)",img:"https://images.unsplash.com/photo-1516684732162-798a0062be99?w=700"},
+  {id:10,kategori:"tambahan",nama:"Tahu + Tempe Crispy",desc:"Tahu tempe renyah, bisa digeprek sekalian sama sambalnya.",harga:7000,coret:0,label:"",rating:"4.7 (280)",img:"https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=700"},
+  {id:11,kategori:"tambahan",nama:"Kulit Ayam Crispy",desc:"Kulit ayam super renyah, stok terbatas tiap hari.",harga:10000,coret:12000,label:"LIMITED",rating:"5.0 (190)",img:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=700"},
+  {id:12,kategori:"minuman",nama:"Milkshake Coklat",desc:"Coklat creamy dingin, cocok habis makan yang pedas-pedas.",harga:12000,coret:0,label:"",rating:"4.8 (350)",img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700"},
+];
+
+const galleryImgs = [
+  "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=700",
+  "https://images.unsplash.com/photo-1562967914-608f82629710?w=700",
+  "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700",
+  "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=700",
+  "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=700",
+  "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=700",
+  "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700",
+  "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=700",
+];
+
+const testimonis = [
+  {text:"Level 5-nya beneran nampol tapi nagih. Ayamnya masih crispy walau udah digeprek, sambal bawangnya wangi banget!",name:"Rina Amelia",role:"Mahasiswa, Jambi",avatar:"https://i.pravatar.cc/150?img=47"},
+  {text:"Pesan catering 60 box buat kantor, datang tepat waktu dan masih hangat. Semua teman kantor nanya pesan di mana.",name:"Budi Santoso",role:"Karyawan Swasta",avatar:"https://i.pravatar.cc/150?img=12"},
+  {text:"Harga pelajar tapi rasa nggak kaleng-kaleng. Paket mozzarella-nya juara, udah langganan tiap Jumat.",name:"Dimas Pratama",role:"Pelanggan Setia",avatar:"https://i.pravatar.cc/150?img=33"},
+  {text:"Aku nggak kuat pedas, untung ada level 0 dan 1. Sambalnya tetap enak, anakku juga bisa ikut makan.",name:"Sari Wulandari",role:"Ibu Rumah Tangga",avatar:"https://i.pravatar.cc/150?img=44"},
+];
+
+let activeFilter = "semua";
+let cart = JSON.parse(localStorage.getItem("geprekCart") || "[]");
+let testiIndex = 0;
+
+const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+function toggleNav(){ document.getElementById("navLinks").classList.toggle("show"); }
+function toggleDark(){
+  document.body.classList.toggle("dark");
+  localStorage.setItem("geprekDark", document.body.classList.contains("dark"));
+  showToast(document.body.classList.contains("dark") ? "🌙 Mode gelap aktif" : "☀️ Mode terang aktif");
+}
+if(localStorage.getItem("geprekDark")==="true") document.body.classList.add("dark");
+
+function setFilter(cat, btn){
+  activeFilter = cat;
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderMenu();
+}
+
+function renderMenu(){
+  const keyword = document.getElementById("searchInput").value.toLowerCase();
+  const filtered = menus.filter(m =>
+    (activeFilter==="semua" || m.kategori===activeFilter) &&
+    m.nama.toLowerCase().includes(keyword)
+  );
+  document.getElementById("emptyMenu").style.display = filtered.length ? "none" : "block";
+  document.getElementById("menuGrid").innerHTML = filtered.map(m=>`
+    <article class="card">
+      ${m.label ? `<span class="label">${m.label}</span>` : ""}
+      <div style="overflow:hidden"><img src="${m.img}" alt="${m.nama}" loading="lazy"></div>
+      <div class="card-body">
+        <h3>${m.nama}</h3>
+        <p>${m.desc}</p>
+        <div class="rating">★ ${m.rating}</div>
+        <div class="price-row">
+          <div>
+            ${m.coret ? `<div class="old-price">${rupiah(m.coret)}</div>` : ""}
+            <div class="price">${rupiah(m.harga)}</div>
+          </div>
+          <span style="font-size:24px">${m.kategori==="minuman"?"🥤":m.kategori==="tambahan"?"🍟":"🍗"}</span>
+        </div>
+        ${m.kategori==="minuman" || m.kategori==="tambahan" ? "" : `
+        <select id="level-${m.id}">
+          <option>Level 0 - Tidak Pedas</option>
+          <option>Level 1 - Santai</option>
+          <option>Level 3 - Sedang</option>
+          <option selected>Level 5 - Pedas</option>
+          <option>Level 7 - Pedas Banget</option>
+          <option>Level 10 - NAMPOL 🔥</option>
+        </select>`}
+        <button class="add-btn" onclick="addToCart(${m.id})">+ Tambah ke Keranjang</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function saveCart(){ localStorage.setItem("geprekCart", JSON.stringify(cart)); }
+
+function addToCart(id){
+  const menu = menus.find(m=>m.id===id);
+  const levelEl = document.getElementById("level-"+id);
+  const level = levelEl ? levelEl.value : "-";
+  const key = id + "|" + level;
+  const exist = cart.find(c=>c.key===key);
+  if(exist) exist.qty++;
+  else cart.push({key,id,nama:menu.nama,harga:menu.harga,img:menu.img,level,qty:1});
+  saveCart(); renderCart();
+  showToast(`✅ ${menu.nama} masuk keranjang!`);
+}
+
+function changeQty(key, delta){
+  const item = cart.find(c=>c.key===key);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) cart = cart.filter(c=>c.key!==key);
+  saveCart(); renderCart();
+}
+
+function renderCart(){
+  const totalQty = cart.reduce((s,c)=>s+c.qty,0);
+  const subtotal = cart.reduce((s,c)=>s+c.harga*c.qty,0);
+  const ongkir = subtotal===0 ? 0 : (subtotal>=50000 ? 0 : ONGKIR);
+  document.getElementById("cartCount").textContent = totalQty;
+  document.getElementById("cartItems").innerHTML = cart.length===0
+    ? `<div style="text-align:center;padding:45px 10px;color:var(--muted)"><div style="font-size:55px">🛒</div><p>Keranjang masih kosong.<br>Yuk pilih menu favoritmu!</p></div>`
+    : cart.map(c=>`
+      <div class="cart-item">
+        <img src="${c.img}">
+        <div style="flex:1">
+          <b>${c.nama}</b><br>
+          <small style="color:var(--muted)">${c.level}</small><br>
+          <b style="color:var(--merah)">${rupiah(c.harga*c.qty)}</b>
+          <div class="qty">
+            <button onclick="changeQty('${c.key}',-1)">-</button>
+            <b>${c.qty}</b>
+            <button onclick="changeQty('${c.key}',1)">+</button>
+          </div>
+        </div>
+      </div>`).join("");
+  document.getElementById("subTotal").textContent = rupiah(subtotal);
+  document.getElementById("ongkir").textContent = ongkir===0 && subtotal>0 ? "GRATIS 🎉" : rupiah(ongkir);
+  document.getElementById("grandTotal").textContent = rupiah(subtotal+ongkir);
+}
+
+function openCart(){
+  document.getElementById("cartDrawer").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){
+  document.getElementById("cartDrawer").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+function clearCart(){
+  if(!cart.length) return;
+  cart=[]; saveCart(); renderCart(); showToast("Keranjang dikosongkan");
+}
+
+function checkoutWA(){
+  if(!cart.length) return showToast("Keranjang masih kosong 😢");
+  const nama = document.getElementById("buyerName").value || "-";
+  const catatan = document.getElementById("buyerNote").value || "-";
+  const subtotal = cart.reduce((s,c)=>s+c.harga*c.qty,0);
+  const ongkir = subtotal>=50000 ? 0 : ONGKIR;
+  let text = `Halo Geprek Nampol! 🔥%0A%0ASaya mau pesan:%0A`;
+  cart.forEach((c,i)=>{
+    text += `%0A${i+1}. ${c.nama} x${c.qty}%0A   ${c.level} - ${rupiah(c.harga*c.qty)}`;
+  });
+  text += `%0A%0ASubtotal: ${rupiah(subtotal)}`;
+  text += `%0AOngkir: ${ongkir===0?"GRATIS":rupiah(ongkir)}`;
+  text += `%0A*Total: ${rupiah(subtotal+ongkir)}*`;
+  text += `%0A%0ANama: ${encodeURIComponent(nama)}`;
+  text += `%0ACatatan: ${encodeURIComponent(catatan)}`;
+  window.open(`https://wa.me/${NOMOR_WA}?text=${text}`,"_blank");
+}
+
+function renderGallery(){
+  document.getElementById("gallery").innerHTML = galleryImgs.map(src=>
+    `<img src="${src}" loading="lazy" onclick="openLightbox('${src}')">`
+  ).join("");
+}
+function openLightbox(src){
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightbox").classList.add("show");
+}
+
+function renderTesti(){
+  const t = testimonis[testiIndex];
+  document.getElementById("testiAvatar").src = t.avatar;
+  document.getElementById("testiText").textContent = t.text;
+  document.getElementById("testiName").textContent = t.name;
+  document.getElementById("testiRole").textContent = t.role;
+  document.getElementById("testiDots").innerHTML = testimonis.map((_,i)=>
+    `<button class="dot ${i===testiIndex?"active":""}" onclick="goTesti(${i})"></button>`
+  ).join("");
+}
+function goTesti(i){ testiIndex=i; renderTesti(); }
+setInterval(()=>{ testiIndex=(testiIndex+1)%testimonis.length; renderTesti(); }, 4500);
+
+function toggleFaq(btn){
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains("open");
+  document.querySelectorAll(".faq-item").forEach(i=>{
+    i.classList.remove("open");
+    i.querySelector(".faq-q span").textContent="+";
+  });
+  if(!wasOpen){
+    item.classList.add("open");
+    btn.querySelector("span").textContent="−";
+  }
+}
+
+function submitReservasi(e){
+  e.preventDefault();
+  const nama = document.getElementById("resNama").value;
+  const wa = document.getElementById("resWa").value;
+  const tgl = document.getElementById("resTanggal").value;
+  const jml = document.getElementById("resJumlah").value;
+  const cat = document.getElementById("resCatatan").value || "-";
+  const text = `Halo Geprek Nampol, saya mau reservasi/catering:%0A%0ANama: ${encodeURIComponent(nama)}%0ANo WA: ${encodeURIComponent(wa)}%0ATanggal: ${tgl}%0AJumlah: ${encodeURIComponent(jml)}%0ACatatan: ${encodeURIComponent(cat)}`;
+  window.open(`https://wa.me/${NOMOR_WA}?text=${text}`,"_blank");
+}
+
+function copyPromo(){
+  navigator.clipboard.writeText("NAMPOLHEMAT").then(()=>showToast("🎉 Kode NAMPOLHEMAT tersalin!"));
+}
+
+function updateCountdown(){
+  const now = new Date();
+  const end = new Date();
+  end.setHours(22,0,0,0);
+  if(now>end) end.setDate(end.getDate()+1);
+  let diff = Math.floor((end-now)/1000);
+  const h = Math.floor(diff/3600), m = Math.floor(diff%3600/60), s = diff%60;
+  document.getElementById("hours").textContent = String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(s).padStart(2,"0");
+}
+setInterval(updateCountdown,1000); updateCountdown();
+
+// Animasi muncul saat scroll + counter angka
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      entry.target.querySelectorAll(".counter").forEach(el=>{
+        if(el.dataset.done) return;
+        el.dataset.done = 1;
+        const target = +el.dataset.target;
+        let current = 0;
+        const step = Math.max(1, Math.floor(target/60));
+        const timer = setInterval(()=>{
+          current += step;
+          if(current>=target){ current=target; clearInterval(timer); }
+          el.textContent = target===49 ? (current/10).toFixed(1).replace(".",",") : current.toLocaleString("id-ID");
+        },25);
+      });
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+window.addEventListener("scroll",()=>{
+  document.getElementById("toTop").style.display = window.scrollY>600 ? "block" : "none";
+});
+
+// Inisialisasi
+renderMenu();
+renderCart();
+renderGallery();
+renderTesti();
+</script>
+</body>
+</html>
